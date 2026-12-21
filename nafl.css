@@ -64,3 +64,30 @@ manar-nafl{display:block}.manar-nafl-today,.manar-nafl-detail{border:1px solid v
 .manar-nafl-empty{color:#e5e9d8;font-size:.8rem;margin:4px 0 8px}
 .manar-nafl-method a{display:block;color:#ffdfaa;padding:5px 0;text-decoration:underline}
 @media(max-width:350px){.manar-nafl-window{grid-template-columns:1fr}.manar-nafl-window i{max-width:none;text-align:left}}
+
+/* V8: keep the warm palette and distinguish the next prayer without adding UI. */
+.home-screen .next-prayer-card, .device .next-prayer-card{
+ padding:clamp(17px,5vw,25px);
+ background:radial-gradient(ellipse at 93% 5%,#70876265 0%,transparent 55%),linear-gradient(145deg,#133d34,#245947);
+ border:1px solid #548573;box-shadow:0 12px 25px #143d342e
+}
+.device .next-prayer-title strong{font-size:clamp(27px,7vw,37px);font-weight:700;line-height:1.04}
+.device .next-prayer-title time{font-size:clamp(20px,5.6vw,27px);font-weight:750;color:#ffe4a8;font-variant-numeric:tabular-nums;white-space:nowrap}
+.device .countdown-wrap strong{font-size:clamp(31px,8.5vw,43px);letter-spacing:-.06em}
+.device .countdown-wrap span,.device .sunline-labels{color:#e0ede5}
+.device .prayer-row.is-next{background:#e5f1eb;box-shadow:inset 4px 0 #2c755c}
+.device .prayer-row.is-next .prayer-name strong,.device .prayer-row.is-next time{color:#174a39;font-weight:800}
+.hadith-source-link{display:block;color:#18533e;font-weight:700;margin:8px 0}
+.manar-nafl-windows .manar-nafl-now{border-radius:16px;background:#dceee4;color:#163d30;padding:12px}
+.manar-nafl-now .manar-nafl-now-title{margin:8px 0;font-size:1.12rem;font-weight:750;color:#173c31}
+.manar-nafl-now-title span{font-size:.77em;font-weight:650;white-space:nowrap}
+.manar-nafl-now .manar-nafl-window{background:#f8fffb;border-color:#accbbd}
+.manar-nafl-now .manar-nafl-surahs,.manar-nafl-now .manar-nafl-empty{margin:8px 0 0;color:#31514b;font-size:.81rem;line-height:1.5}
+@media (prefers-reduced-motion:no-preference) {
+ .device .bottom-nav button:active .nav-icon,.manar-nafl-window:active,.manar-nafl-card:active{transform:scale(.97)}
+}
+.manar-nafl-today .manar-nafl-windows .manar-nafl-now h3,
+.manar-nafl-today .manar-nafl-windows .manar-nafl-now h3 time,
+.manar-nafl-today .manar-nafl-now .manar-nafl-window strong{color:#174a39}
+.manar-nafl-today .manar-nafl-now .manar-nafl-window small,
+.manar-nafl-today .manar-nafl-now .manar-nafl-window i{color:#31514b;opacity:1}

@@ -18,7 +18,13 @@ const extra=[
  {id:'asrBefore',title:'Четыре ракаата перед Асром',subtitle:'Необязательная сунна · 4 ракаата',rakah:'4 ракаата',when:'После наступления времени Асра, до его фарда.',kind:'Необязательная сунна',type:'timed',aliases:['сунна асра','аср'],body:'Намаз до фарда Асра, не после. Это рекомендуемая сунна, а не сунна муаккада.',steps:['Совершите до фарда Асра, если до заката достаточно времени. При сомнении проверьте местное расписание.'],evidence:'Ибн Умар передал мольбу Пророка ﷺ за тех, кто совершает четыре ракаата перед Асром. Ат-Тирмизи назвал сообщение хасан.',refs:[['https://sunnah.com/tirmidhi:430','Ат-Тирмизи 430 · хасан'],hanafi]},
  {id:'tarawih',title:'Таравих',subtitle:'Только в ночи Рамадана · после Иша',rakah:'Сунна Рамадана',when:'Только в ночи Рамадана, после фарда Иша и до Фаджра.',kind:'Сунна Рамадана',type:'seasonal',aliases:['таравих','таравих намаз','рамазан'],body:'Ночная молитва Рамадана. День начала и окончания месяца сверяйте с местным объявлением.',steps:['Читайте в ночи Рамадана после фарда Иша. В ханафитском изложении — 20 ракаатов по два; следуйте местному имаму, если молитесь в мечети.'],evidence:'У аль-Бухари передано достоинство ночной молитвы Рамадана и описание её совершения.',refs:[['https://sunnah.com/bukhari:2009','Аль-Бухари 2009 · ночная молитва Рамадана'],['https://sunnah.com/bukhari:2012','Аль-Бухари 2012 · молитва в мечети'],['https://seekersguidance.org/answers/hanafi-fiqh/can-tarawih-prayer-be-performed-in-non-mosque-congregation-and-without-completing-the-quran/','Ханафитский порядок таравиха']]}
 ];
-data.cards.push(...extra);
+// This screen is for optional prayers rather than the regular rawatib.
+data.cards.push(
+ {id:'awwabin',title:'Аввабин',subtitle:'Название, которое встречается в двух контекстах',rakah:'Нафль',when:'Духа — позже утром; дополнительный намаз после Магриба — после его фарда и до Иша.',body:'В достоверном хадисе «молитва кающихся» относится к духа, когда солнце поднялось высоко. В ханафитской традиции «Аввабин» также называют дополнительные намазы после Магриба.',kind:'Нафль',type:'timed',aliases:['аввабин','ауабин','после магриба'],steps:['После Магриба можно совершить дополнительный намаз. Не путай его с обычной сунной после Магриба.','Не считаем определённое число ракаатов обязательным и не обещаем награду из слабых сообщений.'],evidence:'Достоверная передача у Муслима относится к духа. Название для вечернего нафля поясняется отдельно в ханафитском источнике.',refs:[['https://sunnah.com/muslim:748a','Муслим 748а · молитва кающихся'],['https://seekersguidance.org/answers/hanafi-fiqh/ishraq-chasht-awwabin-prayers/','Ханафитское пояснение об Аввабин']]},
+ {id:'betweenCalls',title:'Между азаном и икаматом',subtitle:'Если есть время до обязательного намаза',rakah:'2 ракаата',when:'Между своим азаном и икаматом, когда это дозволено. Точное время икамата зависит от мечети.',body:'Можно совершить добровольную молитву, пока не начался обязательный намаз, с учётом ограничений по времени и мазхаба.',kind:'Нафль',type:'situational',aliases:['азан','икамат'],steps:['Если икамат уже начался, не начинай отдельный нафль.','При выборе времени следуй правилам своего мазхаба.'],evidence:'В хадисе у аль-Бухари добровольная молитва между двумя призывами оставлена на усмотрение молящегося.',refs:[['https://sunnah.com/bukhari:627','Аль-Бухари 627']]},
+ {id:'eclipse',title:'Намаз при затмении',subtitle:'Особый намаз при солнечном затмении',rakah:'По обстоятельствам',when:'При солнечном затмении. Не привязан к повседневному расписанию.',body:'При затмении Пророк ﷺ призывал к молитве и мольбе. Порядок совершения уточни у имама своей мечети.',kind:'Дополнительный намаз',type:'situational',aliases:['кусуф','затмение'],steps:['Если местная мечеть проводит молитву, следуй имаму.'],evidence:'Сообщение о затмении приводится в «Сахихе» аль-Бухари.',refs:[['https://sunnah.com/bukhari:1044','Аль-Бухари 1044']]},
+ ...extra.filter(card=>card.type==='seasonal')
+);
 const timelabel=(ms,tz)=> new Intl.DateTimeFormat('ru-RU',{timeZone:tz,hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).format(new Date(ms));
 const strictSpan=(a,b)=>Number.isFinite(a)&&Number.isFinite(b)&&a<b&&b-a<86400000;
 function naflSlots(raw){
@@ -36,29 +42,23 @@ function naflSlots(raw){
  function put(id,a,b,condition,{future=true,until=''}={}){
    if(!strictSpan(a,b))return;
    const near=z.now>=a&&z.now<b;
-   const item={id,condition,time:range(a,b)+(until?' · '+until:''),start:a};
+   const item={id,condition,endLabel:time(b),time:range(a,b)+(until?' · '+until:''),start:a};
    if(near)active.push(item);
    else if(future&&z.now<a)later.push(item);
  }
- put('fajrSunna',d.fajr,d.sunrise,'Только если фард Фаджра ещё не совершён.');
  put('duha',duha[0],duha[1],'Дневной нафль после подъёма солнца.');
- put('dhuhrBefore',d.dhuhr,d.asr,'Если фард Зухра ещё не совершён.');
- put('dhuhrAfter',d.dhuhr,d.asr,'Только после фарда Зухра.');
- put('asrBefore',d.asr,duskLimit,'Если фард Асра ещё не совершён. После фарда Асра обычный нафль не показываем.');
- put('maghribAfter',d.maghrib,d.isha,'Только после фарда Магриба.');
+ put('awwabin',d.maghrib,d.isha,'Если уже совершил фард Магриба. Вечерний нафль, не обычная сунна.');
  const oldNight=night(pr.isha,d.fajr),thisNight=night(d.isha,n.fajr);
- put('ishaAfter',...oldNight,'Только после фарда Иша.',{future:false,until:'ночь'});
- put('ishaAfter',...thisNight,'Только после фарда Иша.',{until:'до Фаджра'});
  put('layl',...oldNight,'После совершения Иша.',{future:false,until:'ночь'});
  put('layl',...thisNight,'После совершения Иша.',{until:'до Фаджра'});
  put('tahajjud',...third(pr.maghrib,pr.isha,d.fajr),'После сна. Здесь выделена последняя треть, а не всё время для ночной молитвы.',{future:false});
  put('tahajjud',...third(d.maghrib,d.isha,n.fajr),'После сна. Расчёт последней трети ночи.',{until:'следующая ночь'});
  return {active,later:later.sort((a,b)=>a.start-b.start),clock:time(z.now)};
 }
-function periodRows(items){
- return items.map(x=>{
+function periodRows(items,firstCompact=false){
+ return items.map((x,index)=>{
   const card=catalog.get(x.id);
-  return '<button type="button" class="manar-nafl-window" data-card="'+x.id+'"><span><strong>'+escape(card.title)+'</strong><small>'+escape(x.condition)+'</small><small>'+escape(card.kind??'Нафль')+' · '+escape(card.rakah)+'</small></span><i>'+escape(x.time)+'</i></button>';
+  return '<button type="button" class="manar-nafl-window" data-card="'+x.id+'"><span><strong>'+escape(firstCompact&&index===0?'Как совершить':card.title)+'</strong><small>'+escape(x.condition)+'</small><small>'+escape(card.kind??'Нафль')+' · '+escape(card.rakah)+'</small></span><i>'+escape(x.time)+'</i></button>';
  }).join('');
 }
 
@@ -94,9 +94,13 @@ class ManarNafl extends HTMLElement {
   const focused=timing.contains(document.activeElement)?document.activeElement?.dataset.card:null;
   this.slotsSignature=signature;
   timing.innerHTML=slots?
-    '<h3>Сейчас по расчёту <time>'+escape(slots.clock)+'</time></h3>'+
-    (slots.active.length?periodRows(slots.active):'<p class="manar-nafl-empty">Сейчас нет вариантов с определённым временем в этом списке.</p>')+
-    (slots.later.length?'<h3>Позже</h3>'+periodRows(slots.later):''):
+    '<section class="manar-nafl-now"><h3>Сейчас <time>'+escape(slots.clock)+'</time></h3>'+
+    (slots.active.length?
+      '<p class="manar-nafl-now-title">'+escape(catalog.get(slots.active[0].id).title)+' <span>до '+escape(slots.active[0].endLabel)+'</span></p>'+
+      periodRows(slots.active,true)+'<p class="manar-nafl-surahs">Примеры знакомых коротких сур: Аль-Ихлас, Аль-Фаляк, Ан-Нас. Это не обязательный набор.</p>':
+      '<p class="manar-nafl-empty">В этом списке сейчас нет намаза с открытым временем. Условия для других случаев смотри в каталоге.</p>')+
+    '</section>'+
+    (slots.later.length?'<h3>Следом</h3>'+periodRows(slots.later):''):
     '<p class="manar-nafl-empty">Нет данных для определения времени. Используйте местное расписание и условия карточек.</p>';
   if(focused)timing.querySelector('[data-card="'+CSS.escape(focused)+'"]')?.focus({preventScroll:true});
  }
@@ -118,7 +122,7 @@ class ManarNafl extends HTMLElement {
  render(){
   if(this.card){this.innerHTML=this.showCard(catalog.get(this.card));return;}
   this.slotsSignature=null;
-  this.innerHTML='<section class="manar-nafl-today"><div class="manar-nafl-kicker">САЛЯТ</div><h2 tabindex="-1">Нафль сегодня</h2><p class="manar-nafl-place"></p><p class="manar-nafl-note manar-nafl-notice">Время ориентировочное, сверяй с расписанием своей мечети. Manar не знает, совершил ли ты фард: читай условие под названием.</p><div class="manar-nafl-windows"></div><details class="manar-nafl-method"><summary>Об ограничениях</summary><p>Обычный нафль не совершают во время восхода, зенита и заката, а также после фарда Фаджра и Асра. Сунна Фаджра до его фарда — отдельная карточка. Для других обстоятельств смотри условия в карточке.</p>'+link('https://sunnah.com/muslim:831','Муслим 831')+link('https://seekersguidance.org/answers/hanafi-fiqh/prohibited-times-for-prayers-and-makeup-prayers%E2%80%8F/','Ограничения в ханафитском мазхабе')+'</details></section><section class="manar-nafl-group"><h2>По ситуации</h2><div class="manar-nafl-chips">'+scenarios.map(([id,text])=>'<button type="button" data-card="'+id+'">'+escape(text)+'</button>').join('')+'</div></section><section class="manar-nafl-group"><h2>Каталог</h2><label class="manar-nafl-search"><span>Найти намаз</span><input type="search" value="'+escape(this.query)+'" placeholder="Например, ишрак"></label>'+chips(filters,'filter',this.filter)+'<div class="manar-nafl-cards"></div></section>';
+  this.innerHTML='<section class="manar-nafl-today"><div class="manar-nafl-kicker">САЛЯТ</div><h2 tabindex="-1">Нафль сегодня</h2><p class="manar-nafl-place"></p><p class="manar-nafl-note manar-nafl-notice">Время ориентировочное, сверяй с расписанием своей мечети. Manar не знает, совершил ли ты фард: читай условие под названием.</p><div class="manar-nafl-windows"></div><details class="manar-nafl-method"><summary>Об ограничениях</summary><p>Обычный нафль не совершают во время восхода, зенита и заката, а также после фарда Фаджра и Асра. Для конкретных случаев смотри время и условия в карточке.</p>'+link('https://sunnah.com/muslim:831','Муслим 831')+link('https://seekersguidance.org/answers/hanafi-fiqh/prohibited-times-for-prayers-and-makeup-prayers%E2%80%8F/','Ограничения в ханафитском мазхабе')+'</details></section><section class="manar-nafl-group"><h2>По ситуации</h2><div class="manar-nafl-chips">'+scenarios.map(([id,text])=>'<button type="button" data-card="'+id+'">'+escape(text)+'</button>').join('')+'</div></section><section class="manar-nafl-group"><h2>Каталог</h2><label class="manar-nafl-search"><span>Найти намаз</span><input type="search" value="'+escape(this.query)+'" placeholder="Например, ишрак"></label>'+chips(filters,'filter',this.filter)+'<div class="manar-nafl-cards"></div></section>';
   this.updateTimes();this.updateCatalog();
  }
  clickHandler(e){

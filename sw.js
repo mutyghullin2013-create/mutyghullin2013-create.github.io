@@ -1,6 +1,6 @@
 'use strict';
 // Cache only public application assets. Do not retain HTML, login responses, or personal data.
-const CACHE='manar-static-v7';
+const CACHE='manar-static-v8';
 const prefixes=['manar-static-'];
 const permitted=url=>url.origin===self.location.origin&&(/^\/(assets|icons)\//.test(url.pathname)||['/nafl.js','/nafl.css','/favicon.svg','/manifest.webmanifest'].includes(url.pathname));
 self.addEventListener('install',()=>self.skipWaiting());
