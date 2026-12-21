@@ -1,0 +1,22 @@
+<svg width="512" height="512" viewBox="0 0 512 512" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="background" x1="74" y1="52" x2="438" y2="468" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#367861"/>
+      <stop offset="1" stop-color="#1D493B"/>
+    </linearGradient>
+    <linearGradient id="light" x1="256" y1="208" x2="256" y2="348" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#F4DBA7"/>
+      <stop offset="1" stop-color="#C59A55"/>
+    </linearGradient>
+    <filter id="glow" x="136" y="128" width="240" height="264" filterUnits="userSpaceOnUse">
+      <feGaussianBlur stdDeviation="24"/>
+    </filter>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="url(#background)"/>
+  <path d="M73 389C153 427 245 443 341 421C388 410 425 388 453 361" stroke="#D7B978" stroke-opacity=".12" stroke-width="18" stroke-linecap="round"/>
+  <ellipse cx="256" cy="268" rx="96" ry="108" fill="#D9B66E" fill-opacity=".25" filter="url(#glow)"/>
+  <path d="M225 151C225 134 239 120 256 120C273 120 287 134 287 151" stroke="#F7EBD2" stroke-width="18" stroke-linecap="round"/>
+  <path d="M187 224C187 181 218 153 256 153C294 153 325 181 325 224V335C325 363 302 386 274 386H238C210 386 187 363 187 335V224Z" stroke="#F7EBD2" stroke-width="20" stroke-linejoin="round"/>
+  <path d="M218 247C218 226 235 209 256 209C277 209 294 226 294 247V312C294 333 277 350 256 350C235 350 218 333 218 312V247Z" fill="url(#light)"/>
+  <path d="M209 391H303" stroke="#D9B66E" stroke-width="16" stroke-linecap="round"/>
+</svg>

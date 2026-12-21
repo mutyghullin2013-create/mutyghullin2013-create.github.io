@@ -1,0 +1,66 @@
+.manar-nafl-entry{width:100%;margin-bottom:10px;text-align:left;background:#e8f0ea}.manar-nafl-entry .hadith-preview small{display:block;margin-top:3px;letter-spacing:0;text-transform:none;color:#60716b;font-size:.80rem}.manar-nafl-entry .hadith-preview strong{font-size:1rem}
+.manar-nafl-screen{--nafl-paper:#faf7ef;--nafl-border:#e5d7bf;--nafl-sub:#64746d;--nafl-mint:#e5efea;--nafl-accent:#265747}.is-dark .manar-nafl-screen{--nafl-paper:#263832;--nafl-border:#4c5c51;--nafl-sub:#bdd0c7;--nafl-mint:#304a40;--nafl-accent:#b2d8c8}.is-dark .manar-nafl-entry{background:#304a40}.is-dark .manar-nafl-entry .hadith-preview small{color:#bdd0c7}.manar-nafl-back{display:inline-flex;align-items:center;min-height:44px;color:inherit;background:none;text-align:left;gap:6px;margin-bottom:6px}.manar-nafl-screen .screen-header{margin-bottom:14px}
+manar-nafl{display:block}.manar-nafl-today,.manar-nafl-detail{border:1px solid var(--nafl-border);background:var(--nafl-paper);border-radius:24px;padding:16px;margin:6px 0 16px}.manar-nafl-kicker{color:#9e763d;font-size:.69rem;font-weight:800;letter-spacing:.14em}.manar-nafl-screen h2{font-size:1.16rem;font-weight:780;line-height:1.23;overflow-wrap:anywhere}.manar-nafl-screen h3{margin-top:13px;font-size:.94rem;font-weight:730}.manar-nafl-place,.manar-nafl-note{color:var(--nafl-sub);font-size:.77rem;line-height:1.5;margin:6px 0}.manar-nafl-schedule{display:grid;grid-template-columns:112px minmax(0,1fr);align-items:center;gap:14px;margin:11px 0}.manar-nafl-dial{position:relative;display:grid;place-items:center;aspect-ratio:1;border-radius:50%;border:5px solid #d5be8e;background:radial-gradient(circle,#fff8e6 0%,#e9dcc0 100%);box-shadow:0 6px 18px #3e39221a;text-align:center;color:#1b473b}.manar-nafl-dial span{font-size:1.45rem;font-weight:760}.manar-nafl-dial small{display:block;font-size:.67rem;font-weight:500}.manar-nafl-times{padding:0;list-style:none;font-size:.77rem}.manar-nafl-times li{display:flex;justify-content:space-between;align-items:center;gap:7px;padding:3px 0;border-bottom:1px solid var(--nafl-border)}.manar-nafl-times li:last-child{border:0}.manar-nafl-times time{font-weight:690;font-variant-numeric:tabular-nums}.manar-nafl-group{margin:19px 0}.manar-nafl-chips{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}.manar-nafl-chips button,.manar-nafl-meta button{border:1px solid var(--nafl-border);color:inherit;background:var(--nafl-paper);padding:7px 10px;border-radius:13px;min-height:44px;font-size:.78rem;text-align:left}.manar-nafl-chips button[aria-pressed=true],.manar-nafl-meta button[aria-pressed=true]{background:var(--nafl-mint);color:var(--nafl-accent);font-weight:760}.manar-nafl-search{display:block;font-size:.82rem;margin-top:9px}.manar-nafl-search input{display:block;width:100%;color:inherit;background:var(--nafl-paper);border:1px solid var(--nafl-border);min-height:44px;border-radius:14px;padding:0 12px;margin:4px 0}.manar-nafl-cards{display:grid;gap:7px}.manar-nafl-cards button{display:flex;gap:8px;align-items:center;justify-content:space-between;text-align:left;width:100%;background:var(--nafl-paper);color:inherit;border:1px solid var(--nafl-border);border-radius:17px;padding:10px 13px;min-height:55px}.manar-nafl-cards button strong,.manar-nafl-cards button small{display:block}.manar-nafl-cards button strong{font-size:.90rem}.manar-nafl-cards button small{color:var(--nafl-sub);font-size:.74rem;line-height:1.4;margin-top:2px}.manar-nafl-cards button i{font-style:normal;color:var(--nafl-accent)}.manar-nafl-detail p,.manar-nafl-detail li{line-height:1.54;margin:8px 0}.manar-nafl-detail ol{padding-left:22px;list-style:decimal}.manar-nafl-detail [dir=rtl]{font-size:1.6rem;line-height:2}.manar-nafl-detail .manar-nafl-note{padding:8px 10px;background:var(--nafl-mint);border-radius:10px}.manar-nafl-meta{display:flex;justify-content:space-between;align-items:center;gap:9px;flex-wrap:wrap;font-size:.81rem}.manar-nafl-links a,.manar-nafl-reading>a{display:block;color:var(--nafl-accent);min-height:44px;text-decoration:underline;text-underline-offset:.2em;overflow-wrap:anywhere;padding:10px 0;border-bottom:1px solid var(--nafl-border)}.manar-nafl-screen :focus-visible,.manar-nafl-entry:focus-visible{outline:2px solid #91662e;outline-offset:3px}
+/* App chrome: no simulation of device status or the notch. */
+.prototype-stage .device::before,.prototype-stage .device::after{display:none}
+.prototype-stage .screen-viewport{padding-top:env(safe-area-inset-top,0px)}
+.home-header.manar-home-compact{display:flex;justify-content:space-between;align-items:center;gap:14px;margin:2px 0 17px}
+.manar-home-brand{display:flex;align-items:center;gap:9px;min-width:0}
+.manar-home-brand .brand-mark.is-compact{flex:none}
+.manar-home-brand h1{font-size:clamp(1.38rem,5.6vw,1.66rem);font-weight:770;letter-spacing:-.05em;line-height:1;margin:0;color:var(--green-900)}
+.manar-home-compact .location-line{display:inline-flex;align-items:center;gap:6px;max-width:62%;min-height:44px;padding:4px 0;line-height:1.2;text-align:right;overflow-wrap:anywhere}
+.manar-home-compact .location-line svg{flex:none}
+.manar-home-footer{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0 12px;padding:3px 2px 0}
+.manar-home-footer .demo-note{margin:0;text-align:left;line-height:1.4}
+.manar-settings-link{font:inherit;font-size:.81rem;min-height:44px;text-decoration:underline;text-underline-offset:.2em;color:var(--green-700);font-weight:670;white-space:nowrap;margin-left:auto}
+.manar-settings-link:focus-visible{outline:2px solid #91662e;outline-offset:3px}
+.manar-settings-clock{background:var(--sand-50);border:1px solid var(--sand-300);border-radius:17px;padding:14px 15px;margin-bottom:12px}
+.manar-settings-clock h2{margin-bottom:5px;font-weight:730;font-size:1rem}
+.manar-settings-clock p{margin:4px 0;font-size:.8rem}
+.manar-settings-clock .manar-settings-local{display:flex;align-items:baseline;gap:5px 9px;flex-wrap:wrap}
+.manar-settings-local time{font-weight:740;font-variant-numeric:tabular-nums;font-size:1.05rem}
+.manar-settings-clock p[lang="ar"]{text-align:left;color:var(--gold-600)}
+.home-header.manar-home-compact .manar-home-brand{display:flex;flex-direction:row;align-items:center;gap:8px}
+.manar-home-compact .manar-home-brand .brand-mark.is-compact{width:37px;height:37px;min-width:37px;min-height:37px;border-radius:12px}
+.manar-home-compact .manar-home-brand .brand-mark.is-compact .brand-lantern{width:19px;height:23px}
+@media(prefers-reduced-motion:reduce){.prototype-stage .app-screen{animation:none}}
+.manar-nafl-today{background:radial-gradient(ellipse at 87% 22%,#456b58 0%,transparent 50%),linear-gradient(160deg,#235444,#10362d);color:#fff4db;border:0;padding:16px;border-radius:24px;box-shadow:0 12px 28px #233c2c22}
+.manar-nafl-today .manar-nafl-kicker{color:#ecd1a3}
+.manar-nafl-today .manar-nafl-place,.manar-nafl-today .manar-nafl-note{color:#e5e9d8}
+.manar-nafl-chart{width:min(100%,330px);margin:7px auto 0}
+.manar-nafl-svg{display:block;width:100%;height:auto;overflow:visible}
+.manar-nafl-svg text{text-anchor:middle;dominant-baseline:middle;font-family:inherit}
+.dial-frame,.dial-guide{fill:none;stroke:#ffffff42;stroke-width:1}
+.dial-guide{stroke:#ffffff1a}
+.dial-tick{stroke:#e6e5d1a1;stroke-width:1}
+.dial-hour{fill:#fff4db;font-weight:780;font-size:12px}
+.dial-anchor{fill:#fcf1d7;font-weight:760;font-size:8px;paint-order:stroke;stroke:#15372e;stroke-width:2px}
+.dial-prayer{fill:#fbf0d7}
+.dial-clock{fill:#fff6e2;font-size:32px;font-weight:630;letter-spacing:-.04em}
+.dial-caption{fill:#ead2a7;font-size:8px;font-weight:740;letter-spacing:.15em}
+.dial-now{stroke:#f9d690;stroke-width:2}
+.dial-now-dot{fill:#efc97f;stroke:#f8e8b3;stroke-width:1.8}
+.manar-nafl-intervals{display:grid;gap:6px;margin:6px 0 11px}
+.manar-nafl-intervals button{min-height:44px;background:#082a239f;border:1px solid #ffffff44;border-radius:12px;padding:7px 10px;display:grid;grid-template-columns:9px minmax(0,1fr) 12px;gap:8px;align-items:center;color:#fff4db;text-align:left}
+.manar-nafl-intervals i{width:7px;height:7px;border-radius:50%}
+.manar-nafl-intervals strong,.manar-nafl-intervals small{display:block}
+.manar-nafl-intervals small{font-size:.76rem;line-height:1.35;color:#e5e9d8;white-space:normal}
+.manar-nafl-method{margin:8px 0 12px;font-size:.81rem}
+.manar-nafl-method summary{min-height:44px;display:list-item;padding:12px 0;color:#fae3b9;cursor:pointer;font-weight:720}
+.manar-nafl-method p{line-height:1.45;color:#e5e9d8}
+.manar-nafl-today .manar-nafl-times li{border-color:#ffffff30}
+.manar-home-links,.manar-compass-tools{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 12px}
+.manar-home-links{margin-left:auto}
+.manar-compass-tools button,.manar-compass-tools a{font-size:.77rem;min-height:44px;display:inline-flex;align-items:center;color:var(--green-700);text-decoration:underline;text-underline-offset:.18em}
+.manar-nafl-windows{display:grid;gap:6px;margin-top:12px}
+.manar-nafl-windows h3{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:9px 0 2px;color:#fff4db;font-size:.92rem}
+.manar-nafl-windows h3 time{font-variant-numeric:tabular-nums;color:#ecd1a3;font-size:.81rem}
+.manar-nafl-window{min-height:44px;background:#082a239f;border:1px solid #ffffff44;border-radius:12px;display:grid;grid-template-columns:minmax(0,1fr) max-content;gap:8px;align-items:start;padding:9px 10px;color:#fff4db;text-align:left;width:100%}
+.manar-nafl-window strong,.manar-nafl-window small{display:block}
+.manar-nafl-window strong{font-size:.87rem}
+.manar-nafl-window small{font-size:.72rem;color:#e5e9d8;line-height:1.35;margin-top:2px}
+.manar-nafl-window i{font-style:normal;font-variant-numeric:tabular-nums;font-size:.74rem;max-width:96px;text-align:right}
+.manar-nafl-notice{border-left:2px solid #ecd1a3;padding:3px 0 3px 8px}
+.manar-nafl-empty{color:#e5e9d8;font-size:.8rem;margin:4px 0 8px}
+.manar-nafl-method a{display:block;color:#ffdfaa;padding:5px 0;text-decoration:underline}
+@media(max-width:350px){.manar-nafl-window{grid-template-columns:1fr}.manar-nafl-window i{max-width:none;text-align:left}}
